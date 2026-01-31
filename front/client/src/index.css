@@ -1,0 +1,125 @@
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Italian Antique Palette */
+  --cream: 60 20% 97%;      /* #FAF9F6 */
+  --gold: 40 48% 56%;       /* #C5A059 */
+  --brown: 27 30% 22%;      /* #4A3728 */
+  --rose: 5 45% 83%;        /* #E6C2BF */
+  --olive: 154 10% 60%;     /* #8DA399 */
+  
+  /* Semantic Mapping */
+  --background: var(--cream);
+  --foreground: var(--brown);
+  
+  --primary: var(--brown);
+  --primary-foreground: var(--cream);
+  
+  --secondary: var(--rose);
+  --secondary-foreground: var(--brown);
+  
+  --muted: 40 20% 90%;
+  --muted-foreground: 27 20% 40%;
+  
+  --accent: var(--gold);
+  --accent-foreground: var(--cream);
+  
+  --destructive: 0 50% 50%;
+  --destructive-foreground: 0 0% 98%;
+  
+  --border: 27 15% 85%;
+  --input: 27 15% 85%;
+  --ring: var(--gold);
+  
+  --radius: 0.25rem;
+  
+  --font-serif-display: 'Playfair Display', serif;
+  --font-serif-body: 'Lora', serif;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-serif-body);
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif-display);
+    @apply tracking-wide;
+  }
+}
+
+@layer utilities {
+  .text-gold {
+    color: hsl(var(--gold));
+  }
+  .bg-gold {
+    background-color: hsl(var(--gold));
+  }
+  .border-gold {
+    border-color: hsl(var(--gold));
+  }
+  
+  .font-display {
+    font-family: var(--font-serif-display);
+  }
+  
+  /* Subtle paper texture effect */
+  .bg-texture-paper {
+    background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  }
+}
+/* Add to your global CSS file */
+
+.font-arabic {
+  font-family: 'Noto Sans Arabic', system-ui, sans-serif;
+}
+
+/* RTL specific styles */
+[dir="rtl"] .space-x-6 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-x-reverse: 1;
+}
+
+[dir="rtl"] .space-x-8 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-x-reverse: 1;
+}
+
+[dir="rtl"] .space-x-2 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-x-reverse: 1;
+}
+
+[dir="rtl"] .ml-2 {
+  margin-left: 0;
+  margin-right: 0.5rem;
+}
+
+[dir="rtl"] .mr-2 {
+  margin-right: 0;
+  margin-left: 0.5rem;
+}
+
+[dir="rtl"] .text-right {
+  text-align: left;
+}
+
+[dir="rtl"] .text-left {
+  text-align: right;
+}
+
+[dir="rtl"] .pl-2 {
+  padding-left: 0;
+  padding-right: 0.5rem;
+}
+
+[dir="rtl"] .pr-2 {
+  padding-right: 0;
+  padding-left: 0.5rem;
+}
